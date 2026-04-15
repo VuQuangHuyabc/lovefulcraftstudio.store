@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Loveful Craft Studio LLC</title>
+    <meta name="description" content="Browse our collection of personalized engraved keychains. Find the perfect gift for every occasion.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-key me-2"></i>Loveful Craft Studio LLC
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="cart.html">
+                            <i class="fas fa-shopping-cart"></i> Cart
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">Our Products</h1>
+                    <p class="lead text-muted">Discover our collection of beautifully engraved keychains, perfect for every occasion and personal style.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <h5 class="fw-bold mb-3">Filter Products</h5>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" id="category-filter">
+                                <option value="">All Categories</option>
+                                <option value="Classic">Classic</option>
+                                <option value="Romantic">Romantic</option>
+                                <option value="Premium">Premium</option>
+                                <option value="Photo">Photo</option>
+                                <option value="Leather">Leather</option>
+                                <option value="Minimalist">Minimalist</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Price Range</label>
+                            <select class="form-select" id="price-filter">
+                                <option value="">All Prices</option>
+                                <option value="0-25">Under $25</option>
+                                <option value="25-30">$25 - $30</option>
+                                <option value="30-35">$30 - $35</option>
+                                <option value="35-999">Over $35</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Sort By</label>
+                            <select class="form-select" id="sort-filter">
+                                <option value="name">Name (A-Z)</option>
+                                <option value="price-low">Price (Low to High)</option>
+                                <option value="price-high">Price (High to Low)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="applyFilters()">Apply Filters</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <p class="mb-0"><span id="product-count">6</span> products found</p>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary active" onclick="setViewMode('grid')">
+                                <i class="fas fa-th"></i> Grid
+                            </button>
+                            <button type="button" class="btn btn-outline-primary" onclick="setViewMode('list')">
+                                <i class="fas fa-list"></i> List
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row" id="all-products">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+            
+            <div class="text-center mt-5" id="no-products" style="display: none;">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <h4>No products found</h4>
+                <p class="text-muted">Try adjusting your filters or browse all products.</p>
+                <button class="btn btn-primary" onclick="clearFilters()">Clear Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">Shop by Category</h2>
+            <div class="row">
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div class="category-card text-center p-3 bg-white rounded shadow-sm h-100">
+                        <i class="fas fa-heart fa-2x text-primary mb-2"></i>
+                        <h6 class="fw-bold">Romantic</h6>
+                        <small class="text-muted">2 products</small>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div class="category-card text-center p-3 bg-white rounded shadow-sm h-100">
+                        <i class="fas fa-gem fa-2x text-primary mb-2"></i>
+                        <h6 class="fw-bold">Premium</h6>
+                        <small class="text-muted">1 product</small>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div class="category-card text-center p-3 bg-white rounded shadow-sm h-100">
+                        <i class="fas fa-camera fa-2x text-primary mb-2"></i>
+                        <h6 class="fw-bold">Photo</h6>
+                        <small class="text-muted">1 product</small>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div class="category-card text-center p-3 bg-white rounded shadow-sm h-100">
+                        <i class="fas fa-circle fa-2x text-primary mb-2"></i>
+                        <h6 class="fw-bold">Classic</h6>
+                        <small class="text-muted">1 product</small>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div class="category-card text-center p-3 bg-white rounded shadow-sm h-100">
+                        <i class="fas fa-feather fa-2x text-primary mb-2"></i>
+                        <h6 class="fw-bold">Leather</h6>
+                        <small class="text-muted">1 product</small>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div class="category-card text-center p-3 bg-white rounded shadow-sm h-100">
+                        <i class="fas fa-minus fa-2x text-primary mb-2"></i>
+                        <h6 class="fw-bold">Minimalist</h6>
+                        <small class="text-muted">1 product</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">Loveful Craft Studio LLC</h5>
+                    <p class="mb-3">Creating personalized engraved keychains with love and precision. Your memories, beautifully crafted.</p>
+                    <div class="contact-info">
+                        <p class="mb-1"><i class="fas fa-envelope me-2"></i>contact@lovefulcraftstudio.store</p>
+                        <p class="mb-1"><i class="fas fa-phone me-2"></i>+15055325879</p>
+                        <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i>1209 Mountain Road Pl NeSte N, Albuquerque, NM 87110</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact Us</a></li>
+                        <li class="mb-2"><a href="privacy-policy.html" class="text-white text-decoration-none">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="shipping-policy.html" class="text-white text-decoration-none">Shipping Policy</a></li>
+                        <li class="mb-2"><a href="terms-conditions.html" class="text-white text-decoration-none">Terms and Conditions</a></li>
+                        <li class="mb-2"><a href="returns-refunds.html" class="text-white text-decoration-none">Returns and Refunds Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">Newsletter</h5>
+                    <p class="mb-3">Subscribe to get special offers and updates on new products</p>
+                    <form id="newsletter-form" class="newsletter-form">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your email" required>
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-pinterest fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 Loveful Craft Studio LLC. All rights reserved. | lovefulcraftstudio.store</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Additional JavaScript for products page
+        let currentViewMode = 'grid';
+        let filteredProducts = [...products];
+
+        function applyFilters() {
+            const category = document.getElementById('category-filter').value;
+            const priceRange = document.getElementById('price-filter').value;
+            const sortBy = document.getElementById('sort-filter').value;
+
+            filteredProducts = products.filter(product => {
+                let matchCategory = !category || product.category === category;
+                let matchPrice = true;
+
+                if (priceRange) {
+                    const [min, max] = priceRange.split('-').map(Number);
+                    matchPrice = product.price >= min && product.price <= max;
+                }
+
+                return matchCategory && matchPrice;
+            });
+
+            // Sort products
+            switch(sortBy) {
+                case 'name':
+                    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'price-low':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+            }
+
+            renderFilteredProducts();
+            updateProductCount();
+        }
+
+        function renderFilteredProducts() {
+            const container = document.getElementById('all-products');
+            const noProducts = document.getElementById('no-products');
+
+            if (filteredProducts.length === 0) {
+                container.innerHTML = '';
+                noProducts.style.display = 'block';
+                return;
+            }
+
+            noProducts.style.display = 'none';
+            
+            if (currentViewMode === 'grid') {
+                renderProducts('all-products', filteredProducts);
+            } else {
+                renderListView();
+            }
+        }
+
+        function renderListView() {
+            const container = document.getElementById('all-products');
+            container.innerHTML = filteredProducts.map(product => `
+                <div class="col-12 mb-4">
+                    <div class="product-card d-flex flex-row align-items-center p-3">
+                        <img src="products/${product.id}/${product.images[0]}" 
+                             class="product-image me-4" 
+                             alt="${product.name}"
+                             style="width: 200px; height: 150px; object-fit: cover;">
+                        <div class="flex-grow-1">
+                            <h4 class="mb-2">${product.name}</h4>
+                            <p class="text-muted mb-2">${product.description}</p>
+                            <div class="mb-3">
+                                <span class="price h5">${formatPrice(product.price)}</span>
+                                <span class="original-price ms-2">${formatPrice(product.originalPrice)}</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary" onclick="addToCart(${product.id})">
+                                    <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                                </button>
+                                <a href="product-detail.html?id=${product.id}" class="btn btn-outline-primary">
+                                    <i class="fas fa-eye me-2"></i>View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            
+            // Update button states
+            document.querySelectorAll('.btn-group .btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('.btn').classList.add('active');
+            
+            renderFilteredProducts();
+        }
+
+        function clearFilters() {
+            document.getElementById('category-filter').value = '';
+            document.getElementById('price-filter').value = '';
+            document.getElementById('sort-filter').value = 'name';
+            filteredProducts = [...products];
+            renderFilteredProducts();
+            updateProductCount();
+        }
+
+        function updateProductCount() {
+            document.getElementById('product-count').textContent = filteredProducts.length;
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderFilteredProducts();
+            updateProductCount();
+        });
+
+        // Make functions globally available
+        window.applyFilters = applyFilters;
+        window.setViewMode = setViewMode;
+        window.clearFilters = clearFilters;
+    </script>
+</body>
+</html>

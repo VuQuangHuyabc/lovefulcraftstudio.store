@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Loveful Craft Studio LLC</title>
+    <meta name="description" content="View detailed information about our engraved keychains. Customize and order your perfect gift.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-key me-2"></i>Loveful Craft Studio LLC
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="cart.html">
+                            <i class="fas fa-shopping-cart"></i> Cart
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="py-3 bg-light">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item"><a href="products.html" class="text-decoration-none">Products</a></li>
+                    <li class="breadcrumb-item active" id="breadcrumb-product">Product Details</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Product Detail Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Product Images -->
+                <div class="col-lg-6 mb-4">
+                    <div id="main-product-image" class="mb-3">
+                        <!-- Main image will be loaded here -->
+                    </div>
+                    <div class="d-flex flex-wrap" id="product-thumbnails">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Product Information -->
+                <div class="col-lg-6">
+                    <div id="product-info">
+                        <!-- Product info will be loaded here -->
+                    </div>
+
+                    <!-- Product Details Tabs -->
+                    <div class="mt-5">
+                        <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab">Description</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="details-tab" data-bs-toggle="tab" data-bs-target="#details" type="button" role="tab">Details</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="shipping-tab" data-bs-toggle="tab" data-bs-target="#shipping" type="button" role="tab">Shipping</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab">Reviews</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content mt-3" id="productTabsContent">
+                            <div class="tab-pane fade show active" id="description" role="tabpanel">
+                                <div id="product-description">
+                                    <p>Each of our engraved keychains is carefully crafted with precision and attention to detail. We use high-quality materials that ensure durability and longevity, making your personalized gift last a lifetime.</p>
+                                    <p>Perfect for:</p>
+                                    <ul>
+                                        <li>Birthday gifts</li>
+                                        <li>Anniversary presents</li>
+                                        <li>Wedding favors</li>
+                                        <li>Corporate gifts</li>
+                                        <li>Personal keepsakes</li>
+                                    </ul>
+                                    <p>Our engraving process ensures clear, permanent text that won't fade over time. Each keychain comes with a complimentary gift box, making it ready for gifting.</p>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="details" role="tabpanel">
+                                <div id="product-details">
+                                    <h5>Product Specifications:</h5>
+                                    <ul>
+                                        <li><strong>Material:</strong> High-quality metal alloy</li>
+                                        <li><strong>Size:</strong> Approximately 2" x 1"</li>
+                                        <li><strong>Weight:</strong> Lightweight and durable</li>
+                                        <li><strong>Engraving:</strong> Laser-etched for precision</li>
+                                        <li><strong>Finish:</strong> Polished with protective coating</li>
+                                        <li><strong>Key Ring:</strong> Stainless steel split ring</li>
+                                        <li><strong>Packaging:</strong> Gift box included</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="shipping" role="tabpanel">
+                                <div id="product-shipping">
+                                    <h5>Shipping Information:</h5>
+                                    <ul>
+                                        <li><strong>Processing Time:</strong> 1-3 business days</li>
+                                        <li><strong>Standard Shipping:</strong> 5-7 business days</li>
+                                        <li><strong>Expedited Shipping:</strong> Available at checkout</li>
+                                        <li><strong>International Shipping:</strong> Available to select countries</li>
+                                        <li><strong>Tracking:</strong> Included with all orders</li>
+                                        <li><strong>Insurance:</strong> Optional at checkout</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="reviews" role="tabpanel">
+                                <div id="product-reviews">
+                                    <h5>Customer Reviews</h5>
+                                    <div class="mb-4">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <h6 class="mb-0 me-2">Sarah Johnson</h6>
+                                            <div class="text-warning">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                        </div>
+                                        <p class="mb-2">"Absolutely beautiful keychain! The engraving was perfect and it arrived in a lovely gift box. Highly recommend!"</p>
+                                        <small class="text-muted">Posted 2 weeks ago</small>
+                                    </div>
+                                    <div class="mb-4">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <h6 class="mb-0 me-2">Michael Chen</h6>
+                                            <div class="text-warning">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                        </div>
+                                        <p class="mb-2">"Great quality and fast shipping. The customization options were exactly what I needed for my anniversary gift."</p>
+                                        <small class="text-muted">Posted 1 month ago</small>
+                                    </div>
+                                    <button class="btn btn-outline-primary">Write a Review</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">Related Products</h2>
+            <div class="row" id="related-products">
+                <!-- Related products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">Loveful Craft Studio LLC</h5>
+                    <p class="mb-3">Creating personalized engraved keychains with love and precision. Your memories, beautifully crafted.</p>
+                    <div class="contact-info">
+                        <p class="mb-1"><i class="fas fa-envelope me-2"></i>contact@lovefulcraftstudio.store</p>
+                        <p class="mb-1"><i class="fas fa-phone me-2"></i>+15055325879</p>
+                        <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i>1209 Mountain Road Pl NeSte N, Albuquerque, NM 87110</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact Us</a></li>
+                        <li class="mb-2"><a href="privacy-policy.html" class="text-white text-decoration-none">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="shipping-policy.html" class="text-white text-decoration-none">Shipping Policy</a></li>
+                        <li class="mb-2"><a href="terms-conditions.html" class="text-white text-decoration-none">Terms and Conditions</a></li>
+                        <li class="mb-2"><a href="returns-refunds.html" class="text-white text-decoration-none">Returns and Refunds Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">Newsletter</h5>
+                    <p class="mb-3">Subscribe to get special offers and updates on new products</p>
+                    <form id="newsletter-form" class="newsletter-form">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your email" required>
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-pinterest fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 Loveful Craft Studio LLC. All rights reserved. | lovefulcraftstudio.store</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Additional JavaScript for product detail page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProductDetail();
+            renderRelatedProducts();
+            updateBreadcrumb();
+        });
+
+        function updateBreadcrumb() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                const breadcrumb = document.getElementById('breadcrumb-product');
+                if (breadcrumb) {
+                    breadcrumb.textContent = product.name;
+                }
+            }
+        }
+
+        function renderRelatedProducts() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            const product = products.find(p => p.id === productId);
+            
+            if (!product) return;
+
+            // Get products from same category or random products
+            const relatedProducts = products
+                .filter(p => p.id !== productId && p.category === product.category)
+                .slice(0, 3);
+
+            // If not enough products from same category, add random products
+            const additionalProducts = products
+                .filter(p => p.id !== productId && !relatedProducts.includes(p))
+                .slice(0, 3 - relatedProducts.length);
+
+            const finalRelatedProducts = [...relatedProducts, ...additionalProducts];
+
+            renderProducts('related-products', finalRelatedProducts);
+        }
+    </script>
+</body>
+</html>
